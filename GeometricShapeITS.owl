@@ -1,0 +1,142 @@
+<?xml version="1.0"?>
+<Ontology xmlns="http://example.org/its/geometry#"
+     xml:base="http://example.org/its/geometry"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     ontologyIRI="http://example.org/its/geometry">
+
+    <!-- ######################## -->
+    <!-- #####   CLASSES    ##### -->
+    <!-- ######################## -->
+
+    <Declaration><Class IRI="#GeometricShape"/></Declaration>
+    <Declaration><Class IRI="#Triangle"/></Declaration>
+    <SubClassOf>
+        <Class IRI="#Triangle"/>
+        <Class IRI="#GeometricShape"/>
+    </SubClassOf>
+
+    <Declaration><Class IRI="#Formula"/></Declaration>
+    <Declaration><Class IRI="#Feedback"/></Declaration>
+    <Declaration><Class IRI="#Student"/></Declaration>
+
+    <!-- ############################ -->
+    <!-- ##### OBJECT PROPERTIES ##### -->
+    <!-- ############################ -->
+
+    <Declaration><ObjectProperty IRI="#isApplicableTo"/></Declaration>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#isApplicableTo"/>
+        <Class IRI="#Formula"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#isApplicableTo"/>
+        <Class IRI="#GeometricShape"/>
+    </ObjectPropertyRange>
+
+    <Declaration><ObjectProperty IRI="#producesFeedback"/></Declaration>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#producesFeedback"/>
+        <Class IRI="#Formula"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#producesFeedback"/>
+        <Class IRI="#Feedback"/>
+    </ObjectPropertyRange>
+
+    <Declaration><ObjectProperty IRI="#receivesFeedback"/></Declaration>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#receivesFeedback"/>
+        <Class IRI="#Student"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#receivesFeedback"/>
+        <Class IRI="#Feedback"/>
+    </ObjectPropertyRange>
+
+    <!-- ############################ -->
+    <!-- ##### DATA PROPERTIES  ##### -->
+    <!-- ############################ -->
+
+    <Declaration><DataProperty IRI="#sideA"/></Declaration>
+    <Declaration><DataProperty IRI="#sideB"/></Declaration>
+    <Declaration><DataProperty IRI="#sideC"/></Declaration>
+
+    <Declaration><DataProperty IRI="#areaValue"/></Declaration>
+    <Declaration><DataProperty IRI="#message"/></Declaration>
+
+    <!-- ######################## -->
+    <!-- #####  INDIVIDUALS ##### -->
+    <!-- ######################## -->
+
+    <!-- A triangle instance -->
+    <Declaration><NamedIndividual IRI="#triangle1"/></Declaration>
+    <ClassAssertion>
+        <Class IRI="#Triangle"/>
+        <NamedIndividual IRI="#triangle1"/>
+    </ClassAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#sideA"/>
+        <NamedIndividual IRI="#triangle1"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#double">3</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#sideB"/>
+        <NamedIndividual IRI="#triangle1"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#double">4</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#sideC"/>
+        <NamedIndividual IRI="#triangle1"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#double">5</Literal>
+    </DataPropertyAssertion>
+
+    <!-- Formula -->
+    <Declaration><NamedIndividual IRI="#triangleAreaFormula"/></Declaration>
+    <ClassAssertion>
+        <Class IRI="#Formula"/>
+        <NamedIndividual IRI="#triangleAreaFormula"/>
+    </ClassAssertion>
+
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#isApplicableTo"/>
+        <NamedIndividual IRI="#triangleAreaFormula"/>
+        <NamedIndividual IRI="#triangle1"/>
+    </ObjectPropertyAssertion>
+
+    <!-- Feedback -->
+    <Declaration><NamedIndividual IRI="#feedback_correct"/></Declaration>
+    <ClassAssertion>
+        <Class IRI="#Feedback"/>
+        <NamedIndividual IRI="#feedback_correct"/>
+    </ClassAssertion>
+
+    <DataPropertyAssertion>
+        <DataProperty IRI="#message"/>
+        <NamedIndividual IRI="#feedback_correct"/>
+        <Literal>Correct! The area calculation is valid.</Literal>
+    </DataPropertyAssertion>
+
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#producesFeedback"/>
+        <NamedIndividual IRI="#triangleAreaFormula"/>
+        <NamedIndividual IRI="#feedback_correct"/>
+    </ObjectPropertyAssertion>
+
+    <!-- Student -->
+    <Declaration><NamedIndividual IRI="#student1"/></Declaration>
+    <ClassAssertion>
+        <Class IRI="#Student"/>
+        <NamedIndividual IRI="#student1"/>
+    </ClassAssertion>
+
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#receivesFeedback"/>
+        <NamedIndividual IRI="#student1"/>
+        <NamedIndividual IRI="#feedback_correct"/>
+    </ObjectPropertyAssertion>
+
+</Ontology>
